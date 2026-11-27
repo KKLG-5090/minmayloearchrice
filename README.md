@@ -78,7 +78,7 @@ python3 rice.py restore --target-home /tmp/rice-test-home
 
 ## Wallpapers
 
-Glacier's active light and dark wallpapers are `tifa-glacier-light.jpg` and `tifa-glacier-dark.jpg` under [`snapshot/home/Downloads/`](snapshot/home/Downloads/). The restore script places them in `~/Downloads` and selects them through the saved DMS session settings. The remaining PC wallpaper collection and per-monitor images are in [`wallpapers/pc/`](wallpapers/pc/); select those separately. The PC and original Glacier `wallpaper.jpg` files are different images.
+The saved light wallpaper is the original Glacier `wallpaper.jpg`; the dark wallpaper is the Tifa image selected from the PC collection and saved as `tifa-glacier-dark.jpg`. Both are under [`snapshot/home/Downloads/`](snapshot/home/Downloads/) and are restored to `~/Downloads`. The remaining PC wallpaper collection and per-monitor images are in [`wallpapers/pc/`](wallpapers/pc/); select those separately. The PC and Glacier `wallpaper.jpg` files are different images.
 
 If DMS is running while the wallpaper paths change, apply both images through its live IPC from your desktop terminal:
 

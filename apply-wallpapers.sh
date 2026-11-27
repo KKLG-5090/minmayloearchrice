@@ -16,7 +16,7 @@ trap restore_mode EXIT
 
 dms ipc call theme light
 sleep 1
-dms ipc call wallpaper set "$HOME/Downloads/tifa-glacier-light.jpg"
+dms ipc call wallpaper set "$HOME/Downloads/wallpaper.jpg"
 dms ipc call theme dark
 sleep 1
 dms ipc call wallpaper set "$HOME/Downloads/tifa-glacier-dark.jpg"
