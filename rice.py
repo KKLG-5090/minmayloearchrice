@@ -82,10 +82,24 @@ def capture(home: Path) -> None:
         if SNAPSHOT.exists():
             shutil.rmtree(SNAPSHOT)
         temp.rename(SNAPSHOT)
+        capture_package_versions()
         print(f"Captured {len(PATHS)} paths into {SNAPSHOT}")
     finally:
         if temp.exists():
             shutil.rmtree(temp)
+
+
+def capture_package_versions() -> None:
+    lines = ["package\tversion\tsource"]
+    for filename, source in (("arch.txt", "repo"), ("foreign.txt", "foreign")):
+        for name in (ROOT / "packages" / filename).read_text().splitlines():
+            name = name.strip()
+            if not name or name.startswith("#"):
+                continue
+            result = subprocess.run(["pacman", "-Q", name], capture_output=True, text=True)
+            version = result.stdout.strip().split(maxsplit=1)[-1] if result.returncode == 0 else "missing"
+            lines.append(f"{name}\t{version}\t{source}")
+    (ROOT / "packages" / "versions.tsv").write_text("\n".join(lines) + "\n")
 
 
 def replace_home(path: Path, old: bytes, new: bytes) -> None:

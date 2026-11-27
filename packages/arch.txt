@@ -1,5 +1,6 @@
 dux-shell
 mangowm
+matugen
 kitty
 alacritty
 fastfetch
@@ -11,10 +12,19 @@ breeze-gtk
 kdeconnect
 ttf-hack
 fontconfig
+otf-font-awesome
+noto-fonts
+noto-fonts-emoji
+qt6-svg
 zoxide
 yazi
 btop
 greetd
+fprintd
 hyprpolkitagent
 xdg-desktop-portal-gtk
 xdg-desktop-portal-hyprland
+wl-clipboard
+grim
+slurp
+xdg-utils
