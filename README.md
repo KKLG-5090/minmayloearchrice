@@ -1,4 +1,4 @@
-# Tifa Ice rice
+# Tifa Glacier rice
 
 This repository stores the MangoWM/Dux Modular Shell setup, the paired wallpaper palette, terminal and Neovim themes, GTK/launcher styling, shell dotfiles, fonts, cursor theme, and image assets. Its `origin` remote is `https://github.com/KKLG-5090/minmayloearchrice.git`.
 
