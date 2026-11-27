@@ -13,6 +13,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SNAPSHOT = ROOT / "snapshot"
 PATHS = (
+    ".bashrc",
+    ".bash_profile",
+    ".gtkrc-2.0",
+    ".Xresources",
     ".config/dms/settings.json",
     ".config/dms/themes",
     ".config/dms/plugins.lock.json",

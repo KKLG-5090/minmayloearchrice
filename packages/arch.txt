@@ -11,6 +11,9 @@ breeze-gtk
 kdeconnect
 ttf-hack
 fontconfig
+zoxide
+yazi
+btop
 greetd
 hyprpolkitagent
 xdg-desktop-portal-gtk

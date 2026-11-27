@@ -1,6 +1,6 @@
 # Tifa Ice rice
 
-This repository stores the MangoWM/Dux Modular Shell setup, the paired wallpaper palette, terminal and Neovim themes, GTK/launcher styling, fonts, cursor theme, and image assets. Its `origin` remote is `https://github.com/KKLG-5090/minmayloearchrice.git`.
+This repository stores the MangoWM/Dux Modular Shell setup, the paired wallpaper palette, terminal and Neovim themes, GTK/launcher styling, shell dotfiles, fonts, cursor theme, and image assets. Its `origin` remote is `https://github.com/KKLG-5090/minmayloearchrice.git`.
 
 ## Restore
 
@@ -24,6 +24,6 @@ git commit -m "Update rice"
 git push origin main
 ```
 
-The capture list is explicit in `rice.py`. It excludes authentication files, KDE Connect device IDs, DMS launcher history, caches, downloads unrelated to the rice, and the Plasma removal script. The DMS session snapshot holds only wallpaper paths, light/dark state, and desktop widget positions. Check `git diff --cached` before pushing to any remote.
+The capture list is explicit in `rice.py`. It includes `.bashrc`, `.bash_profile`, `.gtkrc-2.0`, and `.Xresources`. It excludes `.gitconfig`, `.npmrc`, shell history, authentication files, KDE Connect device IDs, DMS launcher history, caches, downloads unrelated to the rice, and the Plasma removal script. The DMS session snapshot holds only wallpaper paths, light/dark state, and desktop widget positions. Check `git diff --cached` before pushing to any remote.
 
 To restore an older Git version, check out that commit in a separate clone or worktree and run its `rice.py restore` script. The image files are included because the live DMS and fastfetch configs refer to them.
