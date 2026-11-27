@@ -15,6 +15,10 @@ The restore command backs up every path it replaces under `~/.local/share/rice-b
 
 Log out and back in after restoring so DMS, MangoWM, GTK, and session environment variables are reloaded. DMS regenerates the Kitty, Alacritty, GTK, and Mango color files from `~/.config/dms/themes/tifa-ice.json` when it starts. `Super+Shift+M` toggles light and dark mode.
 
+## Shared shortcuts
+
+The Mango keybindings match the current desktop setup, including named scratchpads, workspace profiles, screenshot shortcuts and the wallpaper carousel. `Super+Shift+M` remains available here for this rice’s light/dark toggle. The included wallpaper carousel plugin must be enabled in DMS. The profile shortcuts use `swaync-client` for do-not-disturb; if SwayNC is not running those commands have no effect. The crop screenshot shortcut uses grim, Satty, jq and wl-clipboard. The DMS-managed bindings file starts with `# Kept by dms setup` to protect it from regeneration.
+
 ## Save a later revision
 
 ```sh

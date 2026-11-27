@@ -18,3 +18,9 @@ greetd
 hyprpolkitagent
 xdg-desktop-portal-gtk
 xdg-desktop-portal-hyprland
+grim
+satty
+jq
+wl-clipboard
+swaync
+libnotify
