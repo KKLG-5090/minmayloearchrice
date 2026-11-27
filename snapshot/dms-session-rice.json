@@ -1,0 +1,36 @@
+{
+  "configVersion": 7,
+  "isLightMode": true,
+  "perModeWallpaper": true,
+  "wallpaperPath": "/home/l0w-ky1/Downloads/wallpaper.jpg",
+  "wallpaperPathLight": "/home/l0w-ky1/Downloads/wallpaper.jpg",
+  "wallpaperPathDark": "/home/l0w-ky1/Downloads/tifa-fan-character-art-4k-t3.jpg",
+  "desktopWidgetInstancePositions": {
+    "lock_clock": {
+      "_synced": {
+        "x": 0,
+        "y": -0.16132450810185187,
+        "anchorX": "center",
+        "anchorY": "center"
+      }
+    }
+  },
+  "lockScreenAutoPositions": {
+    "eDP-1": {
+      "width": 1920,
+      "height": 1080,
+      "positions": {}
+    },
+    "HDMI-A-1": {
+      "width": 1366,
+      "height": 768,
+      "positions": {}
+    }
+  },
+  "islandFreePositions": {
+    "[\"eDP-1\",\"dot1795782203051\"]": {
+      "x": 0.6914998372395833,
+      "y": 0.1545609085648148
+    }
+  }
+}

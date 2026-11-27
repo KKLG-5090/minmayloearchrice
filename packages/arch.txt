@@ -1,0 +1,17 @@
+dux-shell
+mangowm
+kitty
+alacritty
+fastfetch
+neovim
+rofi
+waybar
+breeze
+breeze-gtk
+kdeconnect
+ttf-hack
+fontconfig
+greetd
+hyprpolkitagent
+xdg-desktop-portal-gtk
+xdg-desktop-portal-hyprland

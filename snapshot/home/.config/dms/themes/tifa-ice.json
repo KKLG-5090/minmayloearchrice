@@ -1,0 +1,62 @@
+{
+  "light": {
+    "name": "Tifa Ice Light",
+    "primary": "#06677F",
+    "primaryText": "#FFFFFF",
+    "primaryContainer": "#C8EAF4",
+    "secondary": "#A34C70",
+    "surface": "#EDF6FA",
+    "surfaceText": "#17262E",
+    "surfaceVariant": "#DFEDF3",
+    "surfaceVariantText": "#344C58",
+    "surfaceTint": "#06677F",
+    "background": "#F6FBFD",
+    "backgroundText": "#17262E",
+    "outline": "#91AAB6",
+    "surfaceContainerLowest": "#FFFFFF",
+    "surfaceContainerLow": "#F2F9FC",
+    "surfaceContainer": "#E8F3F8",
+    "surfaceContainerHigh": "#DCECF3",
+    "surfaceContainerHighest": "#CEE3ED",
+    "error": "#B3264D",
+    "warning": "#836000",
+    "info": "#06677F",
+    "accents": {
+      "teal": "#008A9B",
+      "blue": "#4C8EB5",
+      "purple": "#8C75B0",
+      "pink": "#B66082"
+    },
+    "matugen_type": "scheme-tonal-spot"
+  },
+  "dark": {
+    "name": "Tifa Ice Dark",
+    "primary": "#8BD8EF",
+    "primaryText": "#082B38",
+    "primaryContainer": "#174C61",
+    "secondary": "#E3A2BA",
+    "surface": "#162633",
+    "surfaceText": "#E7F3F9",
+    "surfaceVariant": "#263C4B",
+    "surfaceVariantText": "#BDD4E0",
+    "surfaceTint": "#8BD8EF",
+    "background": "#0D1721",
+    "backgroundText": "#E7F3F9",
+    "outline": "#587384",
+    "surfaceContainerLowest": "#09131B",
+    "surfaceContainerLow": "#111F2A",
+    "surfaceContainer": "#1A2B38",
+    "surfaceContainerHigh": "#233746",
+    "surfaceContainerHighest": "#2D4352",
+    "error": "#FF9AB2",
+    "warning": "#EAC37D",
+    "info": "#8BD8EF",
+    "accents": {
+      "teal": "#7AD6D9",
+      "blue": "#8ABCE7",
+      "purple": "#C4A7E7",
+      "pink": "#E3A2BA"
+    },
+    "matugen_type": "scheme-tonal-spot"
+  }
+}

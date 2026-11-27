@@ -1,0 +1,133 @@
+/* Nier:Automata / YoRHa — rofi 2.0 theme */
+* {
+    background:                  rgba ( 26, 24, 20, 95 % );
+    background-color:            transparent;
+    foreground:                  rgba ( 208, 204, 168, 100 % );
+    separatorcolor:              rgba ( 112, 108, 88, 100 % );
+    border-color:                rgba ( 112, 108, 88, 100 % );
+
+    normal-background:           @background;
+    normal-foreground:           @foreground;
+    alternate-normal-background: rgba ( 44, 42, 36, 80 % );
+    alternate-normal-foreground: @foreground;
+
+    selected-normal-background:  rgba ( 62, 60, 51, 100 % );
+    selected-normal-foreground:  rgba ( 208, 204, 168, 100 % );
+
+    active-background:           rgba ( 44, 42, 36, 100 % );
+    active-foreground:           rgba ( 192, 188, 158, 100 % );
+    selected-active-background:  rgba ( 62, 60, 51, 100 % );
+    selected-active-foreground:  rgba ( 208, 204, 168, 100 % );
+
+    urgent-background:           rgba ( 42, 24, 20, 100 % );
+    urgent-foreground:           rgba ( 196, 92, 74, 100 % );
+    selected-urgent-background:  rgba ( 196, 92, 74, 100 % );
+    selected-urgent-foreground:  rgba ( 26, 24, 20, 100 % );
+
+    alternate-active-background: @active-background;
+    alternate-active-foreground: @active-foreground;
+    alternate-urgent-background: @urgent-background;
+    alternate-urgent-foreground: @urgent-foreground;
+
+    lightbg:                     rgba ( 192, 188, 158, 100 % );
+    lightfg:                     rgba ( 42, 40, 32, 100 % );
+    red:                         rgba ( 196, 92, 74, 100 % );
+    blue:                        rgba ( 112, 108, 88, 100 % );
+    spacing:                     4;
+}
+
+window {
+    background-color: @background;
+    border:           2;
+    border-color:     @border-color;
+    padding:          12;
+    width:            520px;
+}
+
+mainbox {
+    border:  0;
+    padding: 0;
+    spacing: 8;
+}
+
+inputbar {
+    background-color: rgba ( 44, 42, 36, 100 % );
+    border:           1;
+    border-color:     @border-color;
+    padding:          8px;
+    spacing:          8px;
+    children:         [ prompt, entry ];
+}
+
+prompt {
+    font:       "DotGothic16 12";
+    text-color: @selected-normal-foreground;
+}
+
+entry {
+    text-color:       @foreground;
+    background-color: transparent;
+    cursor:           text;
+}
+
+listview {
+    fixed-height: true;
+    border:       0;
+    spacing:      2px;
+    scrollbar:    false;
+    lines:        10;
+    columns:      1;
+}
+
+element {
+    padding:          8px;
+    border:           1;
+    border-color:     transparent;
+    background-color: transparent;
+    text-color:       rgba ( 112, 108, 88, 100 % );
+    cursor:           pointer;
+}
+
+element selected.normal {
+    background-color: @selected-normal-background;
+    text-color:       @selected-normal-foreground;
+    border-color:     @border-color;
+}
+
+element normal.normal {
+    background-color: @normal-background;
+    text-color:       rgba ( 112, 108, 88, 100 % );
+}
+
+element alternate.normal {
+    background-color: @alternate-normal-background;
+    text-color:       rgba ( 112, 108, 88, 100 % );
+}
+
+element-text {
+    background-color: transparent;
+    text-color:       inherit;
+    highlight:        bold underline;
+}
+
+element-icon {
+    size:             1.2em;
+    background-color: transparent;
+}
+
+message {
+    border:           1;
+    border-color:     @separatorcolor;
+    background-color: rgba ( 44, 42, 36, 100 % );
+    padding:          8px;
+}
+
+textbox {
+    text-color: @foreground;
+}
+
+scrollbar {
+    width:        4px;
+    handle-width: 4px;
+    handle-color: @separatorcolor;
+}

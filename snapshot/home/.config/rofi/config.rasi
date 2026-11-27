@@ -1,0 +1,15 @@
+configuration {
+    modes:               "drun,run,window";
+    show-icons:          true;
+    icon-theme:          "Tifa-Ice";
+    display-drun:        "DRUN";
+    display-run:         "RUN";
+    display-window:      "WIN";
+    drun-display-format: "{name}";
+    font:                "Sora 11";
+    hover-select:        true;
+    me-select-entry:     "";
+    me-accept-entry:     "MousePrimary";
+}
+
+@theme "nier"
