@@ -28,3 +28,7 @@ wl-clipboard
 grim
 slurp
 xdg-utils
+satty
+jq
+swaync
+libnotify

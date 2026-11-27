@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+
+monitor=$(mmsg get all-monitors | jq -er '[.monitors[] | select(.active == true) | .name] | if length == 1 then .[0] else error("Could not identify the focused monitor") end')
+directory="${XDG_PICTURES_DIR:-$HOME/Pictures}/Screenshots"
+mkdir -p "$directory"
+
+grim -o "$monitor" - | satty --filename - --fullscreen current-screen \
+    --initial-tool crop --copy-command wl-copy --save-after-copy \
+    --output-filename "$directory/Screenshot-%Y-%m-%d_%H-%M-%S.png"

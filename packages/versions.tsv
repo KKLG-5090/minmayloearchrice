@@ -29,6 +29,10 @@ wl-clipboard	1:2.3.0-1	repo
 grim	1.5.0-2	repo
 slurp	1.5.0-2	repo
 xdg-utils	1.2.1-2	repo
+satty	missing	repo
+jq	1.8.2-1	repo
+swaync	missing	repo
+libnotify	0.8.9-1	repo
 dux-calendar-bin	2.1.2-1	foreign
 dux-files-bin	2.1.2-1	foreign
 dux-greeter-bin	2.1.2-1	foreign

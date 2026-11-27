@@ -1,40 +1,103 @@
-# Tifa Ice rice
+# Tifa Glacier
 
-This repository stores the MangoWM/Dux Modular Shell setup, the paired wallpaper palette, terminal and Neovim themes, GTK/launcher styling, shell dotfiles, fonts, cursor theme, and image assets. Its `origin` remote is `https://github.com/KKLG-5090/minmayloearchrice.git`.
+A Tifa-inspired **MangoWM + Dux Modular Shell** rice for Arch Linux. Glacier's cool light palette pairs with the original dark palette from the companion [PC configs](https://github.com/KKLG-5090/pc_configs) setup. Both share the same Mango shortcuts.
 
-## Restore
+![Glacier wallpaper](snapshot/home/Downloads/wallpaper.jpg)
 
-Check the package lists first. `packages/arch.txt` contains repository packages; `packages/foreign.txt` contains the Dux companion apps installed outside the configured repositories. The installer updates and installs the repository packages with pacman, then uses `yay` for the foreign packages. From this repository, run:
+<sub>One of the included Glacier wallpapers.</sub>
+
+## The setup
+
+| Component | Choice |
+| --- | --- |
+| OS | Arch Linux |
+| Window manager | MangoWM on Wayland |
+| Shell and bar | Dux Modular Shell |
+| Theme | Glacier light / original PC dark |
+| Terminals | Kitty and Alacritty |
+| Editor | Neovim |
+| Launcher | DMS Spotlight; Rofi configuration also included |
+| Fonts | Sora and DotGothic16 |
+| Cursor | Cartoonish Bold |
+
+The snapshot includes GTK styling, shell configuration, fonts, image assets, and DMS settings. DMS generates the terminal, GTK and Mango colors from [`tifa-ice.json`](snapshot/home/.config/dms/themes/tifa-ice.json).
+
+## Shortcuts
+
+`Super` is the Windows/logo key. The full binding list lives in [`snapshot/home/.config/mango/`](snapshot/home/.config/mango/).
+
+| Keys | Action |
+| --- | --- |
+| `Super + Shift + M` | Switch light / dark theme |
+| `Super + Enter` or `Super + T` | Open Kitty |
+| `Super + Space` | Open launcher |
+| `Super + Q` | Close window |
+| `Super + H / J / K / L` | Focus a window |
+| `Super + 1–9` | Switch workspace |
+| `Super + Shift + 1–9` | Move window to workspace |
+| `Super + Alt + Enter` | Toggle terminal scratchpad |
+| `Super + Alt + Y / B / E` | Toggle Yazi / btop / Neovim scratchpad |
+| `Super + Ctrl + W` | Open wallpaper carousel |
+| `Alt + Shift + S` | Capture and crop a screenshot |
+| `Ctrl + Shift + S` | Capture the full screen |
+
+Enable the included wallpaper carousel plugin in DMS. Profile shortcuts use `swaync-client` for do-not-disturb; SwayNC must be running for that part to work.
+
+## Install and restore
+
+Review [`packages/arch.txt`](packages/arch.txt) and [`packages/foreign.txt`](packages/foreign.txt), then check or install the package inventory:
 
 ```sh
 packages/install.sh --check
 packages/install.sh --install
 ```
 
-On a fresh install, `yay` must be available before the foreign package step. Package versions captured from this machine are in `packages/versions.tsv`; the installer uses current package versions. After installing packages, restore the home files:
+The installer uses pacman for repository packages and `yay` for the foreign packages. Install `yay` first on a new system. [`packages/versions.tsv`](packages/versions.tsv) records versions from the capture machine; installation uses current versions. Review hardware-specific monitor and input settings before restoring.
 
 ```sh
+git clone https://github.com/KKLG-5090/minmayloearchrice.git
+cd minmayloearchrice
 python3 rice.py restore --dry-run
 python3 rice.py restore
 ```
 
-For a fresh graphical login, the current greetd configuration is saved at `system/greetd/config.toml`. Install it with `sudo install -Dm644 system/greetd/config.toml /etc/greetd/config.toml`, then enable greetd with `sudo systemctl enable greetd` if it is not already enabled. These system changes are not performed by the home restore script.
+The restore script backs up replaced paths under `~/.local/share/rice-backups/<timestamp>/`, rewrites the original home path for the destination, and merges the saved wallpaper and desktop widget fields into DMS session state. Run it while DMS is stopped, then log out and back in.
 
-The restore command backs up every path it replaces under `~/.local/share/rice-backups/<timestamp>/`. It substitutes the original home path with the target home path in copied configs and merges only the wallpaper fields into DMS session state. For a trial restore, use `python3 rice.py restore --target-home /tmp/rice-test-home`.
+The current greetd configuration is saved in [`system/greetd/config.toml`](system/greetd/config.toml). Installing it requires a separate system-level step; the home restore does not change `/etc/greetd`.
 
-Log out and back in after restoring so DMS, MangoWM, GTK, and session environment variables are reloaded. DMS regenerates the Kitty, Alacritty, GTK, and Mango color files from `~/.config/dms/themes/tifa-ice.json` when it starts. `Super+Shift+M` toggles light and dark mode.
+For a trial restore into a separate directory:
 
-## Save a later revision
+```sh
+python3 rice.py restore --target-home /tmp/rice-test-home
+```
+
+## Wallpapers
+
+Glacier's wallpapers are included under [`snapshot/home/Downloads/`](snapshot/home/Downloads/) and are restored with the rice. The PC wallpaper collection and per-monitor images are in [`wallpapers/pc/`](wallpapers/pc/); copy or select those separately. The PC and Glacier `wallpaper.jpg` files are different images.
+
+## Repository layout
+
+```text
+snapshot/home/          Rice configuration, themes, fonts and Glacier images
+snapshot/               DMS session fields and source-home information
+packages/arch.txt       Package inventory for this rice
+wallpapers/pc/          Companion PC wallpaper collection
+rice.py                 Capture and restore script
+```
+
+## Update the snapshot
+
+After changing the live rice, capture a new snapshot and review the result:
 
 ```sh
 python3 rice.py capture
+git diff
 git add -A
+git diff --cached
 git commit -m "Update rice"
 git push origin main
 ```
 
-The capture list is explicit in `rice.py`. It includes `.bashrc`, `.bash_profile`, `.gtkrc-2.0`, and `.Xresources`. It excludes `.gitconfig`, `.npmrc`, shell history, authentication files, KDE Connect device IDs, DMS launcher history, caches, downloads unrelated to the rice, and the Plasma removal script. The DMS session snapshot holds only wallpaper paths, light/dark state, and desktop widget positions. Check `git diff --cached` before pushing to any remote.
+The explicit capture list is in [`rice.py`](rice.py). It includes shell startup files and excludes authentication files, Git credentials, shell history, KDE Connect device IDs, DMS launcher history and caches. The DMS session snapshot contains wallpaper and desktop widget fields. Review changes for private information before pushing. The Nier sound theme is installed separately; its audio is not included. Third-party themes and artwork retain their respective licenses.
 
-The Nier sound theme is a separate, locally installed theme whose own README says the audio belongs to the game's artists. Its name is retained in GTK settings, but the audio files are not copied into this repository.
-
-To restore an older Git version, check out that commit in a separate clone or worktree and run its `rice.py restore` script. The image files are included because the live DMS and fastfetch configs refer to them.
+To restore an older Git version, check out that commit in a separate clone or worktree and run its `rice.py restore` script.
