@@ -13,7 +13,9 @@ python3 rice.py restore
 
 The restore command backs up every path it replaces under `~/.local/share/rice-backups/<timestamp>/`. It substitutes the original home path with the target home path in copied configs and merges only the wallpaper fields into DMS session state. For a trial restore, use `python3 rice.py restore --target-home /tmp/rice-test-home`.
 
-Log out and back in after restoring so DMS, MangoWM, GTK, and session environment variables are reloaded. DMS regenerates the Kitty, Alacritty, GTK, and Mango color files from `~/.config/dms/themes/tifa-ice.json` when it starts. `Super+Shift+M` toggles light and dark mode.
+Log out and back in after restoring so DMS, MangoWM, GTK, and session environment variables are reloaded. DMS regenerates the Kitty, Alacritty, GTK, and Mango color files from `~/.config/dms/themes/tifa-ice.json` when it starts. It uses Glacier for light mode and the PC rice’s original palette for dark mode. `Super+Shift+M` toggles light and dark mode.
+
+The Glacier wallpapers are restored from the snapshot. The PC rice’s wallpaper collection and per-monitor images are also available under `wallpapers/pc/`; copy or select them as desired. `wallpapers/pc/wallpaper.jpg` differs from the Glacier snapshot’s `Downloads/wallpaper.jpg`.
 
 ## Shared shortcuts
 
