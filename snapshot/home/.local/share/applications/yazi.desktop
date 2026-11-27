@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Yazi
+Comment=Browse folders in Kitty
+Exec=kitty --class yazi-folder -e yazi %f
+TryExec=kitty
+Terminal=false
+Categories=System;FileTools;FileManager;
+MimeType=inode/directory;

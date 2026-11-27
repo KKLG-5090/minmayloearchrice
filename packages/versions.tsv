@@ -19,6 +19,7 @@ noto-fonts-emoji	1:20260924-1	repo
 qt6-svg	6.12.0-1	repo
 zoxide	0.10.0-1	repo
 yazi	26.9.1-2	repo
+python-gobject	3.58.1-1	repo
 btop	1.4.8-1	repo
 greetd	0.10.3-2	repo
 fprintd	1.94.5-2	repo

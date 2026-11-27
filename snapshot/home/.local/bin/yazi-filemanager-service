@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Provide org.freedesktop.FileManager1 with Kitty and Yazi."""
+
+import subprocess
+from pathlib import Path
+from urllib.parse import unquote, urlparse
+
+from gi.repository import Gio, GLib
+
+
+INTERFACE = "org.freedesktop.FileManager1"
+OBJECT_PATH = "/org/freedesktop/FileManager1"
+XML = """<node>
+  <interface name="org.freedesktop.FileManager1">
+    <method name="ShowFolders"><arg type="as" direction="in"/><arg type="s" direction="in"/></method>
+    <method name="ShowItems"><arg type="as" direction="in"/><arg type="s" direction="in"/></method>
+    <method name="ShowItemProperties"><arg type="as" direction="in"/><arg type="s" direction="in"/></method>
+  </interface>
+</node>"""
+
+
+def local_path(uri):
+    parsed = urlparse(uri)
+    if parsed.scheme != "file" or parsed.netloc not in ("", "localhost"):
+        return None
+    return Path(unquote(parsed.path))
+
+
+def handle_call(connection, sender, object_path, interface_name, method_name, parameters, invocation):
+    uris, _startup_id = parameters.unpack()
+    for uri in uris:
+        path = local_path(uri)
+        if path is None:
+            continue
+        if method_name == "ShowFolders" and not path.is_dir():
+            continue
+        # Passing a file to Yazi opens its parent and hovers the file.
+        # For a directory item, show its parent; Yazi starts inside directories.
+        target = path.parent if method_name == "ShowItems" and (path.is_dir() or not path.exists()) else path
+        try:
+            subprocess.Popen(
+                ["kitty", "--class", "yazi-folder", "-e", "yazi", str(target)],
+                start_new_session=True,
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+        except OSError as error:
+            invocation.return_dbus_error("org.freedesktop.FileManager1.Error.LaunchFailed", str(error))
+            return
+    invocation.return_value(None)
+
+
+def bus_acquired(connection, name):
+    connection.register_object(OBJECT_PATH, Gio.DBusNodeInfo.new_for_xml(XML).interfaces[0], handle_call, None, None)
+
+
+if __name__ == "__main__":
+    Gio.bus_own_name(Gio.BusType.SESSION, INTERFACE, Gio.BusNameOwnerFlags.NONE, bus_acquired, None, None)
+    GLib.MainLoop().run()
