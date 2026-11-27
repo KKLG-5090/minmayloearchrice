@@ -1,35 +1,92 @@
-# Tifa Glacier rice
+# Tifa Glacier
 
-This repository stores the MangoWM/Dux Modular Shell setup, the paired wallpaper palette, terminal and Neovim themes, GTK/launcher styling, shell dotfiles, fonts, cursor theme, and image assets. Its `origin` remote is `https://github.com/KKLG-5090/minmayloearchrice.git`.
+A Tifa-inspired **MangoWM + Dux Modular Shell** rice for Arch Linux. Glacier's cool light palette pairs with the original dark palette from the companion [PC configs](https://github.com/KKLG-5090/pc_configs) setup. Both share the same Mango shortcuts.
 
-## Restore
+![Glacier wallpaper](snapshot/home/Downloads/wallpaper.jpg)
 
-Install the required packages listed in `packages/arch.txt` from your configured Arch repositories, then clone or copy this repository into your home directory. Run:
+<sub>One of the included Glacier wallpapers.</sub>
+
+## The setup
+
+| Component | Choice |
+| --- | --- |
+| OS | Arch Linux |
+| Window manager | MangoWM on Wayland |
+| Shell and bar | Dux Modular Shell |
+| Theme | Glacier light / original PC dark |
+| Terminals | Kitty and Alacritty |
+| Editor | Neovim |
+| Launcher | DMS Spotlight; Rofi configuration also included |
+| Fonts | Sora and DotGothic16 |
+| Cursor | Cartoonish Bold |
+
+The snapshot includes GTK styling, shell configuration, fonts, image assets, and DMS settings. DMS generates the terminal, GTK and Mango colors from [`tifa-ice.json`](snapshot/home/.config/dms/themes/tifa-ice.json).
+
+## Shortcuts
+
+`Super` is the Windows/logo key. The full binding list lives in [`snapshot/home/.config/mango/`](snapshot/home/.config/mango/).
+
+| Keys | Action |
+| --- | --- |
+| `Super + Shift + M` | Switch light / dark theme |
+| `Super + Enter` or `Super + T` | Open Kitty |
+| `Super + Space` | Open launcher |
+| `Super + Q` | Close window |
+| `Super + H / J / K / L` | Focus a window |
+| `Super + 1–9` | Switch workspace |
+| `Super + Shift + 1–9` | Move window to workspace |
+| `Super + Alt + Enter` | Toggle terminal scratchpad |
+| `Super + Alt + Y / B / E` | Toggle Yazi / btop / Neovim scratchpad |
+| `Super + Ctrl + W` | Open wallpaper carousel |
+| `Alt + Shift + S` | Capture and crop a screenshot |
+| `Ctrl + Shift + S` | Capture the full screen |
+
+Enable the included wallpaper carousel plugin in DMS. Profile shortcuts use `swaync-client` for do-not-disturb; SwayNC must be running for that part to work.
+
+## Install and restore
+
+Review [`packages/arch.txt`](packages/arch.txt) and install the packages available from your configured repositories. Some may require additional repositories or manual installation. Review hardware-specific monitor and input settings before restoring.
 
 ```sh
+git clone https://github.com/KKLG-5090/minmayloearchrice.git
+cd minmayloearchrice
 python3 rice.py restore --dry-run
 python3 rice.py restore
 ```
 
-The restore command backs up every path it replaces under `~/.local/share/rice-backups/<timestamp>/`. It substitutes the original home path with the target home path in copied configs and merges only the wallpaper fields into DMS session state. For a trial restore, use `python3 rice.py restore --target-home /tmp/rice-test-home`.
+The restore script backs up replaced paths under `~/.local/share/rice-backups/<timestamp>/`, rewrites the original home path for the destination, and merges the saved wallpaper and desktop widget fields into DMS session state. Run it while DMS is stopped, then log out and back in.
 
-Log out and back in after restoring so DMS, MangoWM, GTK, and session environment variables are reloaded. DMS regenerates the Kitty, Alacritty, GTK, and Mango color files from `~/.config/dms/themes/tifa-ice.json` when it starts. It uses Glacier for light mode and the PC rice’s original palette for dark mode. `Super+Shift+M` toggles light and dark mode.
+For a trial restore into a separate directory:
 
-The Glacier wallpapers are restored from the snapshot. The PC rice’s wallpaper collection and per-monitor images are also available under `wallpapers/pc/`; copy or select them as desired. `wallpapers/pc/wallpaper.jpg` differs from the Glacier snapshot’s `Downloads/wallpaper.jpg`.
+```sh
+python3 rice.py restore --target-home /tmp/rice-test-home
+```
 
-## Shared shortcuts
+## Wallpapers
 
-The Mango keybindings match the current desktop setup, including named scratchpads, workspace profiles, screenshot shortcuts and the wallpaper carousel. `Super+Shift+M` remains available here for this rice’s light/dark toggle. The included wallpaper carousel plugin must be enabled in DMS. The profile shortcuts use `swaync-client` for do-not-disturb; if SwayNC is not running those commands have no effect. The crop screenshot shortcut uses grim, Satty, jq and wl-clipboard. The DMS-managed bindings file starts with `# Kept by dms setup` to protect it from regeneration.
+Glacier's wallpapers are included under [`snapshot/home/Downloads/`](snapshot/home/Downloads/) and are restored with the rice. The PC wallpaper collection and per-monitor images are in [`wallpapers/pc/`](wallpapers/pc/); copy or select those separately. The PC and Glacier `wallpaper.jpg` files are different images.
 
-## Save a later revision
+## Repository layout
+
+```text
+snapshot/home/          Rice configuration, themes, fonts and Glacier images
+snapshot/               DMS session fields and source-home information
+packages/arch.txt       Package inventory for this rice
+wallpapers/pc/          Companion PC wallpaper collection
+rice.py                 Capture and restore script
+```
+
+## Update the snapshot
+
+After changing the live rice, capture a new snapshot and review the result:
 
 ```sh
 python3 rice.py capture
+git diff
 git add -A
+git diff --cached
 git commit -m "Update rice"
 git push origin main
 ```
 
-The capture list is explicit in `rice.py`. It includes `.bashrc`, `.bash_profile`, `.gtkrc-2.0`, and `.Xresources`. It excludes `.gitconfig`, `.npmrc`, shell history, authentication files, KDE Connect device IDs, DMS launcher history, caches, downloads unrelated to the rice, and the Plasma removal script. The DMS session snapshot holds only wallpaper paths, light/dark state, and desktop widget positions. Check `git diff --cached` before pushing to any remote.
-
-To restore an older Git version, check out that commit in a separate clone or worktree and run its `rice.py restore` script. The image files are included because the live DMS and fastfetch configs refer to them.
+The explicit capture list is in [`rice.py`](rice.py). It excludes authentication files, Git credentials, shell history, KDE Connect device IDs, DMS launcher history and caches. The DMS session snapshot contains wallpaper and desktop widget fields. Review changes for private information before pushing. Third-party themes and artwork retain their respective licenses.
