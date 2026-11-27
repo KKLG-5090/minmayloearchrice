@@ -2,3 +2,4 @@ dux-calendar-bin
 dux-files-bin
 dux-greeter-bin
 dux-search-bin
+xdg-desktop-portal-termfilechooser-hunkyburrito-git

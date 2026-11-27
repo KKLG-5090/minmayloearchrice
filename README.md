@@ -17,6 +17,7 @@ A Tifa-inspired **MangoWM + Dux Modular Shell** rice for Arch Linux. Glacier's c
 | Terminals | Kitty and Alacritty |
 | Editor | Neovim |
 | Launcher | DMS Spotlight; Rofi configuration also included |
+| File picker | Yazi through `xdg-desktop-portal-termfilechooser`; GTK fallback |
 | Fonts | Sora and DotGothic16 |
 | Cursor | Cartoonish Bold |
 
@@ -53,6 +54,8 @@ packages/install.sh --install
 ```
 
 The installer uses pacman for repository packages and `yay` for the foreign packages. Install `yay` first on a new system. [`packages/versions.tsv`](packages/versions.tsv) records versions from the capture machine; installation uses current versions. Review hardware-specific monitor and input settings before restoring.
+
+The Yazi file picker needs `xdg-desktop-portal-termfilechooser-hunkyburrito-git` from the foreign package list. After installing it, restart the user portal with `systemctl --user restart xdg-desktop-portal.service` and reopen the browser. The Mango portal config prefers Yazi for upload/save dialogs and falls back to GTK when the terminal picker is unavailable. "Show in folder" actions use a different interface and may still open a graphical file manager.
 
 ```sh
 git clone https://github.com/KKLG-5090/minmayloearchrice.git

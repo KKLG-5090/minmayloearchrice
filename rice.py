@@ -38,6 +38,8 @@ PATHS = (
     ".config/rofi",
     ".config/waybar",
     ".config/environment.d/90-dms.conf",
+    ".config/xdg-desktop-portal/mango-portals.conf",
+    ".config/xdg-desktop-portal-termfilechooser/config",
     ".config/fontconfig/fonts.conf",
     ".local/share/fonts/Sora",
     ".local/share/fonts/dotgothic16",
