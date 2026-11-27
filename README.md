@@ -57,6 +57,8 @@ The installer uses pacman for repository packages and `yay` for the foreign pack
 
 The Yazi file picker needs `xdg-desktop-portal-termfilechooser-hunkyburrito-git` from the foreign package list. After installing it, restart the user portal with `systemctl --user restart xdg-desktop-portal.service` and reopen the browser. The Mango portal config prefers Yazi for upload/save dialogs and falls back to GTK when the terminal picker is unavailable. "Show in folder" actions use a different interface and may still open a graphical file manager.
 
+For Firefox-based browsers that still use a graphical picker, set `widget.use-xdg-desktop-portal.file-picker` to `1` in `about:config`, then restart the browser. Apps must request the FileChooser portal for this setting to apply.
+
 ```sh
 git clone https://github.com/KKLG-5090/minmayloearchrice.git
 cd minmayloearchrice
