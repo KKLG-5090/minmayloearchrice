@@ -1,6 +1,6 @@
 # Tifa Ice rice
 
-This repository stores the MangoWM/Dux Modular Shell setup, the paired wallpaper palette, terminal and Neovim themes, GTK/launcher styling, fonts, cursor theme, and image assets. It is a local Git repository; no remote is configured.
+This repository stores the MangoWM/Dux Modular Shell setup, the paired wallpaper palette, terminal and Neovim themes, GTK/launcher styling, fonts, cursor theme, and image assets. Its `origin` remote is `https://github.com/KKLG-5090/minmayloearchrice.git`.
 
 ## Restore
 
@@ -21,6 +21,7 @@ Log out and back in after restoring so DMS, MangoWM, GTK, and session environmen
 python3 rice.py capture
 git add -A
 git commit -m "Update rice"
+git push origin main
 ```
 
 The capture list is explicit in `rice.py`. It excludes authentication files, KDE Connect device IDs, DMS launcher history, caches, downloads unrelated to the rice, and the Plasma removal script. The DMS session snapshot holds only wallpaper paths, light/dark state, and desktop widget positions. Check `git diff --cached` before pushing to any remote.
