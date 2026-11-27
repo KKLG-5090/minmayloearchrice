@@ -18,6 +18,7 @@ noto-fonts-emoji
 qt6-svg
 zoxide
 yazi
+zellij
 python-gobject
 btop
 greetd

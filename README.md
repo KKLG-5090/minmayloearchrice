@@ -30,7 +30,8 @@ The snapshot includes GTK styling, shell configuration, fonts, image assets, MIM
 | Keys | Action |
 | --- | --- |
 | `Super + Shift + M` | Switch light / dark theme |
-| `Super + Enter` or `Super + T` | Open Kitty |
+| `Super + Enter` | Open Kitty and attach to the `main` Zellij session |
+| `Super + T` | Open plain Kitty |
 | `Super + Space` | Open launcher |
 | `Super + Q` | Close window |
 | `Super + H / J / K / L` | Focus a window |
@@ -43,6 +44,8 @@ The snapshot includes GTK styling, shell configuration, fonts, image assets, MIM
 | `Ctrl + Shift + S` | Capture the full screen |
 
 Enable the included wallpaper carousel plugin in DMS. Profile shortcuts use `swaync-client` for do-not-disturb; SwayNC must be running for that part to work.
+
+`Super + Enter` creates or attaches to the named `main` Zellij session. `Super + T` and the Kitty-based scratchpads launch their apps without Zellij. If `dms setup` regenerates `dms/binds.conf`, restore the snapshot to reapply this shortcut.
 
 ## Install and restore
 
