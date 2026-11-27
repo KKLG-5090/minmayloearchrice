@@ -45,6 +45,8 @@ PATHS = (
     ".icons/Cartoonish-Bold",
     ".icons/default/index.theme",
     "Downloads/wallpaper.jpg",
+    "Downloads/tifa-glacier-light.jpg",
+    "Downloads/tifa-glacier-dark.jpg",
     "Downloads/tifa-fan-character-art-4k-t3.jpg",
     "Downloads/i-animated-this-tifa-art-into-live-wallpapers-with-light-v0-5_fojgY_qe5iZJl5kU7HWr3A57UQuXT-MzrX7CEj1vc.webp",
     "Downloads/fetch.png",
