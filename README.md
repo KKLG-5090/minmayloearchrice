@@ -71,7 +71,7 @@ python3 rice.py restore --dry-run
 python3 rice.py restore
 ```
 
-The restore script backs up replaced paths under `~/.local/share/rice-backups/<timestamp>/`, rewrites the original home path for the destination, and merges the saved wallpaper and desktop widget fields into DMS session state. Run it while DMS is stopped, then log out and back in.
+The restore script backs up replaced paths under `~/.local/share/rice-backups/<timestamp>/`, rewrites the original home path for the destination, and merges the saved wallpaper and shared desktop widget fields into DMS session state. Monitor-specific widget positions stay local to each device. Run it while DMS is stopped, then log out and back in.
 
 The current greetd configuration is saved in [`system/greetd/config.toml`](system/greetd/config.toml). Installing it requires a separate system-level step; the home restore does not change `/etc/greetd`.
 
@@ -83,7 +83,7 @@ python3 rice.py restore --target-home /tmp/rice-test-home
 
 ## Wallpapers
 
-The saved light wallpaper is the original Glacier `wallpaper.jpg`; the current dark wallpaper is `wallhaven-poj8ge_2.png`. Both are under [`snapshot/home/Downloads/`](snapshot/home/Downloads/) and are restored to `~/Downloads`. The earlier `tifa-glacier-dark.jpg` and the remaining PC wallpaper collection are also included. The PC and Glacier `wallpaper.jpg` files are different images.
+The saved light wallpaper is the original Glacier `wallpaper.jpg`; the restored dark wallpaper is `tifa-glacier-dark.jpg`. Both are under [`snapshot/home/Downloads/`](snapshot/home/Downloads/) and are restored to `~/Downloads`. The newer `wallhaven-poj8ge_2.png` and the remaining PC wallpaper collection are also included. The PC and Glacier `wallpaper.jpg` files are different images.
 
 If DMS is running while the wallpaper paths change, apply both images through its live IPC from your desktop terminal:
 

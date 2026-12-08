@@ -77,8 +77,6 @@ SESSION_KEYS = (
     "wallpaperPathLight",
     "wallpaperPathDark",
     "desktopWidgetInstancePositions",
-    "lockScreenAutoPositions",
-    "islandFreePositions",
 )
 
 
