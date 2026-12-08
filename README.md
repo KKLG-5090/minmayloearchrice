@@ -14,14 +14,14 @@ A Tifa-inspired **MangoWM + Dux Modular Shell** rice for Arch Linux. Glacier's c
 | Window manager | MangoWM on Wayland |
 | Shell and bar | Dux Modular Shell |
 | Theme | Glacier light / original PC dark |
-| Terminals | Kitty and Alacritty |
+| Terminals | Kitty and Alacritty with Fish and Starship |
 | Editor | Neovim |
 | Launcher | DMS Spotlight; Rofi configuration also included |
 | File picker and folder opener | Yazi through `xdg-desktop-portal-termfilechooser` and `org.freedesktop.FileManager1` |
 | Fonts | Zen Maru Gothic for DMS, Maple Mono NF for Kitty, plus Sora and DotGothic16 |
 | Cursor | Breeze |
 
-The snapshot includes GTK styling, shell configuration, fonts, image assets, MIME defaults, and DMS settings. DMS generates the terminal, GTK and Mango colors from [`tifa-ice.json`](snapshot/home/.config/dms/themes/tifa-ice.json).
+The snapshot includes GTK styling, Fish and Starship configurations, fonts, image assets, MIME defaults, and DMS settings. Fish selects the light or dark Starship and Atac themes from the DMS-generated Kitty palette; the saved watcher updates an open prompt when the theme changes. DMS generates the terminal, GTK and Mango colors from [`tifa-ice.json`](snapshot/home/.config/dms/themes/tifa-ice.json).
 
 ## Shortcuts
 
@@ -57,6 +57,8 @@ packages/install.sh --install
 ```
 
 The installer uses pacman for repository packages and `yay` for the foreign packages. Install `yay` first on a new system. [`packages/versions.tsv`](packages/versions.tsv) records versions from the capture machine; installation uses current versions. Review hardware-specific monitor and input settings before restoring.
+
+The capture includes Fish and Starship settings. To make Fish the login shell on a restored system, run `chsh -s /usr/bin/fish` and log in again; the home restore does not change the account's login shell.
 
 The Yazi file picker needs `xdg-desktop-portal-termfilechooser-hunkyburrito-git` from the foreign package list. After installing it, restart the user portal with `systemctl --user restart xdg-desktop-portal.service` and reopen the browser. The Mango portal config prefers Yazi for upload/save dialogs and falls back to GTK when the terminal picker is unavailable. Browser "Show in folder" actions use the saved per-user `org.freedesktop.FileManager1` service to open Yazi in Kitty. Direct folder opens use the saved `yazi.desktop` entry. Both require `python-gobject`, Kitty, and Yazi; a new login makes the D-Bus service override reliable if another file manager already owns its name.
 

@@ -1,0 +1,98 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# Tifa Ice light; Fish selects starship-dark.toml for the dark DMS palette.
+format = """
+[░▒▓](#06677F)\
+$os\
+[](fg:#06677F bg:#C8EAF4)\
+$directory\
+[](fg:#C8EAF4 bg:#DFEDF3)\
+$git_branch\
+$git_status\
+[](fg:#DFEDF3 bg:#E8F3F8)\
+$nodejs\
+$bun\
+$rust\
+$golang\
+$php\
+[](fg:#E8F3F8 bg:#EDF6FA)\
+$time\
+[ ](fg:#EDF6FA)\
+\n$character"""
+
+[directory]
+style = "fg:#17262E bg:#C8EAF4"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = " "
+"Pictures" = " "
+
+[git_branch]
+symbol = ""
+format = '[ $symbol $branch ](fg:#06677F bg:#DFEDF3)'
+
+[git_status]
+format = '[$all_status$ahead_behind ](fg:#06677F bg:#DFEDF3)'
+
+[nodejs]
+symbol = ""
+format = '[ $symbol $version ](fg:#344C58 bg:#E8F3F8)'
+
+[bun]
+symbol = ""
+format = '[ $symbol $version ](fg:#344C58 bg:#E8F3F8)'
+
+[rust]
+symbol = ""
+format = '[ $symbol $version ](fg:#344C58 bg:#E8F3F8)'
+
+[golang]
+symbol = ""
+format = '[ $symbol $version ](fg:#344C58 bg:#E8F3F8)'
+
+[php]
+symbol = ""
+format = '[ $symbol $version ](fg:#344C58 bg:#E8F3F8)'
+
+[time]
+disabled = false
+time_format = "%R"
+format = '[  $time ](fg:#344C58 bg:#EDF6FA)'
+
+[character]
+success_symbol = '[❯](bold #06677F)'
+error_symbol = '[❯](bold #B3264D)'
+
+[os]
+style = "bg:#06677F fg:#FFFFFF"
+format = "[ $symbol ]($style)"
+disabled = false
+
+[os.symbols]
+Windows = "󰍲"
+Ubuntu = "󰕈"
+SUSE = ""
+Raspbian = "󰐿"
+Mint = "󰣭"
+Macos = "󰀵"
+Manjaro = ""
+Linux = "󰌽"
+Gentoo = "󰣨"
+Fedora = "󰣛"
+Alpine = ""
+Amazon = ""
+Android = ""
+AOSC = ""
+Arch = "󰣇"
+Artix = "󰣇"
+EndeavourOS = ""
+CentOS = ""
+Debian = "󰣚"
+Redhat = "󱄛"
+RedHatEnterprise = "󱄛"
+Pop = ""

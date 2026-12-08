@@ -17,6 +17,9 @@ noto-fonts
 noto-fonts-emoji
 qt6-svg
 zoxide
+fish
+starship
+atac
 yazi
 zellij
 python-gobject

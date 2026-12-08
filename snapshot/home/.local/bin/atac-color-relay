@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""Keep a running Atac screen in sync with the DMS terminal palette."""
+
+import errno
+import fcntl
+import os
+from pathlib import Path
+import pty
+import select
+import signal
+import struct
+import sys
+import termios
+import time
+import tomllib
+import tty
+
+
+HOME = Path.home()
+THEMES = {
+    "light": HOME / ".config/atac/tifa-ice-light.toml",
+    "dark": HOME / ".config/atac/tifa-ice-dark.toml",
+}
+KITTY_THEME = HOME / ".config/kitty/dank-theme.conf"
+
+
+def rgb_params(color: str) -> bytes:
+    color = color.removeprefix("#")
+    return b";".join(str(int(color[i:i + 2], 16)).encode() for i in (0, 2, 4))
+
+
+def theme_colors(theme: dict):
+    for key, value in theme.items():
+        if isinstance(value, dict):
+            yield from theme_colors(value)
+        elif isinstance(value, str) and value.startswith("#"):
+            yield key, value
+
+
+def color_map(source: dict, target: dict) -> dict[bytes, bytes]:
+    source_colors = dict(theme_colors(source))
+    target_colors = dict(theme_colors(target))
+    result = {}
+    for key, value in source_colors.items():
+        if key in target_colors:
+            result.setdefault(rgb_params(value), rgb_params(target_colors[key]))
+    return result
+
+
+def mode_from_kitty(fallback: str) -> str:
+    try:
+        for line in KITTY_THEME.read_text().splitlines():
+            parts = line.split()
+            if len(parts) == 2 and parts[0] == "background":
+                return "dark" if parts[1].lower() == "#16130b" else "light"
+    except OSError:
+        pass
+    return fallback
+
+
+def recolor(data: bytes, state: bytearray, text_rgb: bytes,
+            palette: dict[bytes, bytes]) -> bytes:
+    """Translate truecolor SGR and make default foreground explicit."""
+    result = bytearray()
+    for byte in data:
+        if not state:
+            if byte == 27:
+                state.append(byte)
+            else:
+                result.append(byte)
+        elif len(state) == 1:
+            state.append(byte)
+            if byte != 91:
+                result.extend(state)
+                state.clear()
+        elif 0x40 <= byte <= 0x7E:
+            state.append(byte)
+            if byte == 109:
+                params = bytes(state[2:-1]).split(b";")
+                rewritten = []
+                i = 0
+                while i < len(params):
+                    param = params[i]
+                    if param in (b"38", b"48") and params[i + 1:i + 2] == [b"2"] and i + 4 < len(params):
+                        color = b";".join(params[i + 2:i + 5])
+                        rewritten.extend((param, b"2", *palette.get(color, color).split(b";")))
+                        i += 5
+                    elif param == b"39":
+                        rewritten.extend((b"38", b"2", *text_rgb.split(b";")))
+                        i += 1
+                    elif param in (b"", b"0"):
+                        rewritten.extend((b"0", b"38", b"2", *text_rgb.split(b";")))
+                        i += 1
+                    else:
+                        rewritten.append(param)
+                        i += 1
+                result.extend(b"\x1b[" + b";".join(rewritten) + b"m")
+            else:
+                result.extend(state)
+            state.clear()
+        else:
+            state.append(byte)
+            if len(state) > 128:
+                result.extend(state)
+                state.clear()
+    return bytes(result)
+
+
+def write_all(fd: int, data: bytes) -> None:
+    while data:
+        data = data[os.write(fd, data):]
+
+
+def set_terminal_colors(mode: str) -> None:
+    if mode == "light":
+        write_all(1, b"\x1b]10;#17262E\x07\x1b]11;#F6FBFD\x07"
+                     b"\x1b]4;8;#344C58\x07\x1b]4;15;#17262E\x07")
+    else:
+        write_all(1, b"\x1b]10;#e9e2d4\x07\x1b]11;#16130b\x07")
+        try:
+            for line in KITTY_THEME.read_text().splitlines():
+                parts = line.split()
+                if len(parts) == 2 and parts[0] in ("color8", "color15"):
+                    write_all(1, f"\x1b]4;{parts[0][5:]};{parts[1]}\x07".encode())
+        except OSError:
+            pass
+
+
+def main() -> int:
+    color, executable, *args = sys.argv[1:]
+    if not (os.isatty(0) and os.isatty(1)):
+        os.execv(executable, [executable, *args])
+
+    source_mode = "light" if "light" in os.environ.get("ATAC_THEME", "") else "dark"
+    themes = {mode: tomllib.loads(path.read_text()) for mode, path in THEMES.items()}
+    mappings = {mode: color_map(themes[source_mode], theme) for mode, theme in themes.items()}
+    text_colors = {mode: rgb_params(theme["ui"]["font_color"]) for mode, theme in themes.items()}
+    active_mode = mode_from_kitty(source_mode)
+    size = fcntl.ioctl(1, termios.TIOCGWINSZ, b"\0" * 8)
+    child, master = pty.fork()
+    if child == 0:
+        os.execv(executable, [executable, *args])
+
+    def resize(_signum=None, _frame=None):
+        fcntl.ioctl(master, termios.TIOCSWINSZ, fcntl.ioctl(1, termios.TIOCGWINSZ, size))
+        try:
+            os.kill(child, signal.SIGWINCH)
+        except ProcessLookupError:
+            pass
+
+    def start_redraw():
+        current_size = fcntl.ioctl(1, termios.TIOCGWINSZ, size)
+        rows, cols, width, height = struct.unpack("HHHH", current_size)
+        if rows > 2:
+            fcntl.ioctl(master, termios.TIOCSWINSZ, struct.pack("HHHH", rows - 1, cols, width, height))
+            return current_size, time.monotonic() + 0.25
+        write_all(master, b"\x0c")
+        return None, 0
+
+    old_attributes = termios.tcgetattr(0)
+    old_handler = signal.signal(signal.SIGWINCH, resize)
+    state = bytearray()
+    pending_resize = None
+    restore_at = 0
+    try:
+        resize()
+        tty.setraw(0)
+        set_terminal_colors(active_mode)
+        while True:
+            try:
+                readable, _, _ = select.select([0, master], [], [], 0.1)
+            except InterruptedError:
+                continue
+            if 0 in readable:
+                input_data = os.read(0, 65536)
+                if input_data:
+                    write_all(master, input_data)
+            if master in readable:
+                try:
+                    output = os.read(master, 65536)
+                except OSError as error:
+                    if error.errno == errno.EIO:
+                        break
+                    raise
+                if not output:
+                    break
+                write_all(1, recolor(output, state, text_colors[active_mode], mappings[active_mode]))
+            next_mode = mode_from_kitty(active_mode)
+            if next_mode != active_mode:
+                active_mode = next_mode
+                set_terminal_colors(active_mode)
+                pending_resize, restore_at = start_redraw()
+            if pending_resize is not None and time.monotonic() >= restore_at:
+                fcntl.ioctl(master, termios.TIOCSWINSZ, pending_resize)
+                write_all(master, b"\x0c")
+                pending_resize = None
+    finally:
+        termios.tcsetattr(0, termios.TCSADRAIN, old_attributes)
+        signal.signal(signal.SIGWINCH, old_handler)
+        os.close(master)
+    _, status = os.waitpid(child, 0)
+    return os.waitstatus_to_exitcode(status)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

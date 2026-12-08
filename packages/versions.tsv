@@ -18,6 +18,9 @@ noto-fonts	1:2026.12.01-1	repo
 noto-fonts-emoji	1:20260924-1	repo
 qt6-svg	6.12.1-1	repo
 zoxide	0.11.0-1	repo
+fish	4.9.3-1	repo
+starship	1.28.0-1	repo
+atac	0.24.0-1	repo
 yazi	26.9.1-2	repo
 zellij	0.46.1-1	repo
 python-gobject	3.58.1-1	repo

@@ -1,0 +1,45 @@
+# ATAC light theme matched to the DMS Tifa Ice light palette.
+# Text and method colors are dark enough to stay legible on light panels.
+[ui]
+font_color = "#17262E"
+app_background = "#F6FBFD"
+main_foreground_color = "#17262E"
+secondary_foreground_color = "#344C58"
+main_background_color = "#EDF6FA"
+secondary_background_color = "#DFEDF3"
+
+[others]
+selection_highlight_color = "#06677F"
+environment_variable_highlight_color = "#A34C70"
+
+[HTTP.methods]
+GET = "#006B56"
+POST = "#836000"
+PUT = "#245E80"
+PATCH = "#06677F"
+DELETE = "#B3264D"
+OPTIONS = "#674C96"
+HEAD = "#006B56"
+TRACE = "#836000"
+CONNECT = "#245E80"
+QUERY = "#06677F"
+
+[websocket.connection_status]
+connected = "#006B56"
+disconnected = "#B3264D"
+
+[websocket.messages]
+server_foreground_color = "#06677F"
+server_background_color = "#E8F3F8"
+you_background_color = "#DFEDF3"
+details_color = "#344C58"
+
+[MQTT.connection_status]
+connected = "#006B56"
+disconnected = "#B3264D"
+
+[MQTT.messages]
+server_foreground_color = "#06677F"
+server_background_color = "#E8F3F8"
+you_background_color = "#DFEDF3"
+details_color = "#344C58"
