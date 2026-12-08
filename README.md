@@ -18,8 +18,8 @@ A Tifa-inspired **MangoWM + Dux Modular Shell** rice for Arch Linux. Glacier's c
 | Editor | Neovim |
 | Launcher | DMS Spotlight; Rofi configuration also included |
 | File picker and folder opener | Yazi through `xdg-desktop-portal-termfilechooser` and `org.freedesktop.FileManager1` |
-| Fonts | Sora and DotGothic16 |
-| Cursor | Cartoonish Bold |
+| Fonts | Zen Maru Gothic for DMS, Maple Mono NF for Kitty, plus Sora and DotGothic16 |
+| Cursor | Breeze |
 
 The snapshot includes GTK styling, shell configuration, fonts, image assets, MIME defaults, and DMS settings. DMS generates the terminal, GTK and Mango colors from [`tifa-ice.json`](snapshot/home/.config/dms/themes/tifa-ice.json).
 
@@ -45,7 +45,7 @@ The snapshot includes GTK styling, shell configuration, fonts, image assets, MIM
 
 Enable the included wallpaper carousel plugin in DMS. Profile shortcuts use `swaync-client` for do-not-disturb; SwayNC must be running for that part to work.
 
-`Super + Enter` and `Super + T` open Kitty without Zellij. Zellij remains available to start manually with `zellij`.
+`Super + Enter` and `Super + T` open Kitty without Zellij. Zellij remains available to start manually with `zellij`. The theme shortcut uses the saved Quickshell crossfade overlay when its dependencies are available.
 
 ## Install and restore
 
@@ -81,7 +81,7 @@ python3 rice.py restore --target-home /tmp/rice-test-home
 
 ## Wallpapers
 
-The saved light wallpaper is the original Glacier `wallpaper.jpg`; the dark wallpaper is the Tifa image selected from the PC collection and saved as `tifa-glacier-dark.jpg`. Both are under [`snapshot/home/Downloads/`](snapshot/home/Downloads/) and are restored to `~/Downloads`. The remaining PC wallpaper collection and per-monitor images are in [`wallpapers/pc/`](wallpapers/pc/); select those separately. The PC and Glacier `wallpaper.jpg` files are different images.
+The saved light wallpaper is the original Glacier `wallpaper.jpg`; the current dark wallpaper is `wallhaven-poj8ge_2.png`. Both are under [`snapshot/home/Downloads/`](snapshot/home/Downloads/) and are restored to `~/Downloads`. The earlier `tifa-glacier-dark.jpg` and the remaining PC wallpaper collection are also included. The PC and Glacier `wallpaper.jpg` files are different images.
 
 If DMS is running while the wallpaper paths change, apply both images through its live IPC from your desktop terminal:
 

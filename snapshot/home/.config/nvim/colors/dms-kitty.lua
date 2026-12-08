@@ -25,13 +25,42 @@ end
 
 local r, g, b = tonumber(bg:sub(2, 3), 16), tonumber(bg:sub(4, 5), 16), tonumber(bg:sub(6, 7), 16)
 local light = (0.2126 * r + 0.7152 * g + 0.0722 * b) > 128
-local accent = palette.color6 or "#06677f"
-local blue = palette.color4 or accent
-local green = palette.color2 or accent
-local yellow = palette.color3 or accent
-local red = palette.color1 or accent
-local purple = palette.color5 or accent
-local dim = blend(fg, bg, light and 0.48 or 0.55)
+local function luminance(color)
+  local channels = {}
+  for i = 2, 6, 2 do
+    local channel = tonumber(color:sub(i, i + 1), 16) / 255
+    channels[#channels + 1] = channel <= 0.04045 and channel / 12.92 or ((channel + 0.055) / 1.055) ^ 2.4
+  end
+  return 0.2126 * channels[1] + 0.7152 * channels[2] + 0.0722 * channels[3]
+end
+local function contrast(a, b)
+  local x, y = luminance(a), luminance(b)
+  return (math.max(x, y) + 0.05) / (math.min(x, y) + 0.05)
+end
+local function readable(color)
+  -- Leave enough contrast for text shown on the slightly lighter float surface.
+  if contrast(color, bg) >= 5.6 then
+    return color
+  end
+  local target = contrast(fg, bg) >= 5.6 and fg or (light and "#000000" or "#ffffff")
+  local low, high = 0, 1
+  for _ = 1, 12 do
+    local mid = (low + high) / 2
+    if contrast(blend(target, color, mid), bg) >= 5.6 then
+      high = mid
+    else
+      low = mid
+    end
+  end
+  return blend(target, color, high)
+end
+local accent = readable(palette.color6 or "#06677f")
+local blue = readable(palette.color4 or accent)
+local green = readable(palette.color2 or accent)
+local yellow = readable(palette.color3 or accent)
+local red = readable(palette.color1 or accent)
+local purple = readable(palette.color5 or accent)
+local dim = readable(blend(fg, bg, light and 0.48 or 0.55))
 local surface = blend(fg, bg, light and 0.055 or 0.085)
 local raised = blend(fg, bg, light and 0.10 or 0.14)
 local selected = blend(accent, bg, light and 0.20 or 0.25)
@@ -42,13 +71,15 @@ vim.g.colors_name = "dms-kitty"
 vim.opt.termguicolors = true
 
 local groups = {
-  Normal = { fg = fg, bg = "NONE" },
-  NormalNC = { fg = fg, bg = "NONE" },
+  Normal = { fg = fg, bg = bg },
+  NormalNC = { fg = fg, bg = bg },
+  TermNormal = { fg = fg, bg = bg },
+  TermNormalNC = { fg = fg, bg = bg },
   NormalFloat = { fg = fg, bg = surface },
   FloatBorder = { fg = accent, bg = surface },
   FloatTitle = { fg = accent, bg = surface, bold = true },
-  SignColumn = { bg = "NONE" },
-  EndOfBuffer = { fg = bg, bg = "NONE" },
+  SignColumn = { bg = bg },
+  EndOfBuffer = { fg = bg, bg = bg },
   CursorLine = { bg = surface },
   CursorColumn = { bg = surface },
   CursorLineNr = { fg = accent, bg = surface, bold = true },
@@ -117,5 +148,6 @@ for name, style in pairs(groups) do
   vim.api.nvim_set_hl(0, name, style)
 end
 for i = 0, 15 do
-  vim.g["terminal_color_" .. i] = palette["color" .. i] or fg
+  local color = palette["color" .. i] or fg
+  vim.g["terminal_color_" .. i] = i == 0 and color or readable(color)
 end

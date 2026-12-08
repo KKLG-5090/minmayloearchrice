@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+set -u
+
+# Keep repeat key presses from stacking several screenshot overlays.
+runtime_dir=${XDG_RUNTIME_DIR:-/tmp}
+exec 9>"$runtime_dir/dms-theme-crossfade.lock"
+flock -n 9 || exit 0
+
+toggle_theme() {
+    dms ipc call theme toggle
+}
+
+if ! command -v mmsg >/dev/null || ! command -v jq >/dev/null ||
+   ! command -v grim >/dev/null || ! command -v quickshell >/dev/null; then
+    toggle_theme
+    exit $?
+fi
+
+screens=$(mmsg get all-monitors 2>/dev/null | jq -er '.[].name' 2>/dev/null) || {
+    toggle_theme
+    exit $?
+}
+if [[ -z $screens ]]; then
+    toggle_theme
+    exit $?
+fi
+
+capture_dir=$(mktemp -d "$runtime_dir/dms-theme-crossfade.XXXXXX") || {
+    toggle_theme
+    exit $?
+}
+trap 'rm -rf -- "$capture_dir"' EXIT
+
+while IFS= read -r screen; do
+    if ! grim -o "$screen" -t jpeg -q 90 "$capture_dir/$screen.jpg"; then
+        toggle_theme
+        exit $?
+    fi
+done <<< "$screens"
+
+export DMS_THEME_CROSSFADE_DIR=$capture_dir
+if ! quickshell --path /home/l0w-ky1/.config/quickshell/theme-crossfade/shell.qml; then
+    toggle_theme
+fi

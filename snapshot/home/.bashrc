@@ -26,3 +26,9 @@ ff() {
 }
 export EDITOR=nvim
 export VISUAL=nvim
+
+# Codex 0.172 caches the terminal palette at startup. Its basic-color mode
+# keeps the prompt background tied to the terminal's current colors.
+codex() {
+    FORCE_COLOR=1 command codex "$@"
+}

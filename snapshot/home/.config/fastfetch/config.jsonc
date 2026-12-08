@@ -3,6 +3,7 @@
   "logo": {
     "type": "kitty",
     "source": "/home/l0w-ky1/Downloads/fetch.png",
+    "width": 24,
     "height": 12,
     "padding": {
       "top": 1,
